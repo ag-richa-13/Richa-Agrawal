@@ -101,6 +101,75 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/ag-richa-13/live-session",
     type: "web",
   },
+  {
+    title: "TaskPilot – Task Management System",
+    description:
+      "A secure full-stack task management platform with JWT authentication, role-based access control, and fully validated REST APIs. Features a responsive dashboard for seamless task CRUD operations and secure session handling.",
+    techStack: [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "JWT",
+      "React",
+      "RBAC",
+      "REST APIs",
+    ],
+    apkUrl: "",
+    githubUrl: "https://github.com/ag-richa-13/Task-Manager", // change if needed
+    type: "web",
+  },
+  {
+    title: "GLOBAL TREND – NewsAPI Integration",
+    description:
+      "A full-stack API integration project built as part of the GLOBAL TREND Internship. It integrates multiple NewsAPI endpoints with local caching, filtering, pagination, and a responsive Bootstrap-based UI, demonstrating robust backend architecture and error handling.",
+    techStack: [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "NewsAPI",
+      "REST APIs",
+      "Bootstrap",
+      "Local JSON Caching",
+    ],
+    githubUrl: "https://github.com/ag-richa-13/newsapi-integration",
+    apkUrl: "",
+    type: "web",
+  },
+
+  {
+    title: "Turn-Based Multiplayer Card Battle",
+    description:
+      "A 1v1 online turn-based card battle game with synchronized game state, structured turn cycles, timers, and an extensible card system. Built using an event-driven architecture with clean separation of gameplay logic, UI, and networking.",
+    techStack: [
+      "Unity",
+      "C#",
+      "Mirror Networking",
+      "JSON",
+      "Event-Driven Architecture",
+      "Android Build",
+    ],
+    githubUrl: "https://github.com/ag-richa-13/Turn-Based-Card",
+    apkUrl: "",
+    type: "game",
+  },
+  {
+    title: "Multiplayer Arena Shooter",
+    description:
+      "A real-time 1v1 multiplayer arena shooter featuring quick matchmaking, automatic room creation, and synchronized player movement and health. Optimized for mobile using object pooling, reduced network sync, and runtime asset loading.",
+    techStack: [
+      "Unity",
+      "C#",
+      "Photon PUN",
+      "Unity Addressables",
+      "Asset Bundles",
+      "Android",
+    ],
+    githubUrl: "https://github.com/ag-richa-13/Gape_Task",
+    apkUrl: "",
+    type: "game",
+  },
 ];
 
 export const blogPosts: BlogPost[] = [
