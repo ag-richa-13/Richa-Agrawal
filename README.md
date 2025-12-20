@@ -1,40 +1,27 @@
-# Game Dev Nexus
+# Richa Agrawal's Portfolio
 
-Portfolio site for **Richa Agrawal**, focused on Unity game development, multiplayer systems, and full‑stack web projects.
+Welcome to my GitHub repository! Here you'll find various projects showcasing my skills in game development and web development.
 
-## Tech stack
+## About Me
 
-- Vite
-- React + TypeScript
-- Tailwind CSS
-- shadcn/ui
-- React Three Fiber + Drei
+I'm Richa Agrawal, a passionate Game Developer currently crafting multiplayer experiences at One Verse Gaming. With expertise in Unity and C#, I specialize in building high-performance games with seamless multiplayer integration using Mirror Networking, PUN2, and Photon. My journey spans from creating real-time competitive games to architecting scalable backend systems for web applications.
 
-## Getting started
+For more information, please visit my portfolio: [Richa Agrawal's Portfolio](https://agricha13.netlify.app/)
 
-Make sure you have Node.js and npm installed.
+## Skills & Tools
 
-```sh
-npm install
-npm run dev
-```
+**Core Technologies:** Unity, C#, React, Node.js, TypeScript, Photon, MongoDB, PostgreSQL
 
-The app will start on `http://localhost:5173` by default.
+**Game Development:** Unity, C#, Game Mechanics, UI/UX Design, Mirror Networking, PUN2 / Photon, Real-time Systems, Addressables, C++
 
-## Scripts
+**Web Development:** JavaScript, TypeScript, HTML/CSS, React.js, Node.js, Express.js, REST APIs, MySQL, MongoDB, PostgreSQL, Prisma ORM
 
-- `npm run dev` – start the development server
-- `npm run build` – create a production build
-- `npm run preview` – preview the production build locally
-- `npm run lint` – run ESLint on the project
+**Tools:** Git / GitHub, VS Code, Android Studio, Figma
 
-## Project structure
+## Featured Projects
 
-- `src/pages` – top‑level pages (`Index.tsx`, `NotFound.tsx`)
-- `src/components` – UI and section components (Hero, About, Projects, Skills, Contact, etc.)
-- `src/components/ui` – reusable shadcn/ui primitives
-- `src/hooks` – shared hooks like `use-toast`
+(Details about featured projects would go here)
 
-## Deploying
+## Get in Touch
 
-You can deploy the built `dist` folder to any static hosting service (Netlify, Vercel, GitHub Pages, etc.).
+Feel free to connect with me!
