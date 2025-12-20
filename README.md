@@ -18,10 +18,6 @@ For more information, please visit my portfolio: [Richa Agrawal's Portfolio](htt
 
 **Tools:** Git / GitHub, VS Code, Android Studio, Figma
 
-## Featured Projects
-
-(Details about featured projects would go here)
-
 ## Get in Touch
 
 Feel free to connect with me!
