@@ -1,146 +1,118 @@
-import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import ParticleBackground from "./ParticleBackground";
-import TypeWriter from "./TypeWriter";
-import "../assets/style/hero.css";
-import resume from "../assets/images/Richa Agrawal.pdf";
-import programmerImage from "../assets/images/richa.jpg"; // Update this with your image path
-import { useState } from "react";
+import { Button } from "./ui/button";
+import { ChevronDown, Download, Gamepad2 } from "lucide-react";
+import Scene3D from "./Scene3D";
 
-const Hero = () => {
-  const roles = [
-    "Software Developer",
-    "Game Developer",
-    "Unity Developer",
-    "C# Developer",
-    "Tech Adventurer",
-    "Learning Enthusiast",
-  ];
-
-  const roleColors = [
-    "#64ffda", // Cyan
-    "#88ffea", // Light cyan
-    "#64ffda", // Cyan
-    "#88ffea", // Light cyan
-    "#64ffda", // Cyan
-    "#88ffea", // Light cyan
-  ];
-
-  const handleResumeClick = () => {
-    window.open(resume, "_blank");
+export default function Hero() {
+  const scrollToProjects = () => {
+    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section
-      id="home"
-      className="relative bg-[#0a192f] min-h-screen flex items-center justify-center sm:px-8 md:px-16 w-full"
-      style={{
-        fontFamily: "'JetBrains Mono', monospace",
-      }}
-    >
-      <ParticleBackground />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* 3D Background */}
+      <Scene3D />
 
-      <div className="container mx-auto max-w-7xl px-4 sm:px-4 relative z-10 w-full">
-        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-8 sm:gap-12 max-w-full">
+      {/* Overlay gradient */}
+      <div className="absolute inset-0 bg-gradient-radial from-transparent via-background/50 to-background z-[1]" />
+
+      {/* Cyber grid */}
+      <div className="absolute inset-0 cyber-grid opacity-30 z-[1]" />
+
+      {/* Content */}
+      <div className="relative z-10 container mx-auto px-4 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="space-y-6"
+        >
+          {/* Glitch title */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass neon-border"
+          >
+            <Gamepad2 className="w-5 h-5 text-primary" />
+            <span className="text-primary font-mono text-sm tracking-wider">
+              GAME DEVELOPER
+            </span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="text-5xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight"
+          >
+            <span className="text-foreground">RICHA</span>
+            <br />
+            <span className="gradient-text">AGRAWAL</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="text-xl md:text-2xl text-muted-foreground font-body max-w-2xl mx-auto"
+          >
+            Crafting{" "}
+            <span className="text-ocean">immersive game experiences</span> with
+            <span className="text-primary"> Unity</span> &
+            <span className="text-accent"> C#</span>
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 1 }}
+            className="font-mono text-sm text-muted-foreground"
+          >
+            SDE-1 @ One Verse Gaming • Unity • C# • Multiplayer Systems
+          </motion.p>
+
+          {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-left w-full md:w-1/2 lg:w-3/5 space-y-8 mt-8 md:mt-0"
+            transition={{ duration: 0.6, delay: 1.2 }}
+            className="flex flex-wrap gap-4 justify-center pt-8"
           >
-            <div className="space-y-6">
-              <motion.div className="space-y-2">
-                <motion.span
-                  className="inline-flex items-center gap-2 text-[#64ffda] font-mono text-sm"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <span className="opacity-50">[sys]</span>
-                  <span className="animate-blink">▶</span>
-                  <span className="typing-animation">
-                    initializing_player_data
-                  </span>
-                </motion.span>
-                <motion.h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-light">
-                  <span className="text-slate-300">Richa Agrawal</span>
-                </motion.h1>
-              </motion.div>
-
-              <motion.h2 className="text-lg sm:text-xl md:text-2xl font-light">
-                <span className="text-[#64ffda] font-mono text-sm">
-                  $ class{" "}
-                </span>
-                <span className="text-slate-400">
-                  <TypeWriter
-                    words={roles}
-                    colors={roleColors}
-                    delay={150}
-                    infinite={true}
-                  />
-                </span>
-              </motion.h2>
-
-              <motion.p className="text-sm sm:text-base md:text-lg text-slate-400 font-light leading-relaxed">
-                I'm passionate about game development and solving complex
-                challenges. With expertise in Unity and C#, I create immersive
-                gaming experiences that push creative boundaries.
-              </motion.p>
-
-              <motion.div>
-                <button
-                  onClick={handleResumeClick}
-                  className="mt-8 mb-4 md:mb-0 px-8 py-3 bg-transparent 
-                  text-[#64ffda] font-mono text-sm tracking-wider
-                  transform transition-all duration-300 
-                  border border-[#64ffda] relative
-                  hover:bg-[#64ffda]/10
-                  active:scale-98 flex items-center gap-4"
-                >
-                  <span className="relative">$ load_resume.exe</span>
-
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-4 w-4 transition-all duration-300 group-hover:translate-x-1"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.5}
-                      d="M13 10V3L4 14h7v7l9-11h-7z"
-                    />
-                  </svg>
-                </button>
-              </motion.div>
-            </div>
+            <Button variant="hero" size="xl" onClick={scrollToProjects}>
+              <Gamepad2 className="w-5 h-5 mr-2" />
+              View Projects
+            </Button>
+            <Button variant="heroOutline" size="xl" asChild>
+              <a
+                href="https://drive.google.com/file/d/1omCa7si6khTuZA0sChV499NZsgDyZ2N_/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Download className="w-5 h-5 mr-2" />
+                Download CV
+              </a>
+            </Button>
           </motion.div>
+        </motion.div>
 
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2, duration: 1 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2"
+        >
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="w-full md:w-1/2 lg:w-2/5 flex items-center justify-center relative"
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="cursor-pointer"
+            onClick={scrollToProjects}
           >
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80">
-              <img
-                src={programmerImage}
-                alt="Richa Agrawal"
-                className="rounded-sm object-cover w-full h-full"
-                style={{
-                  border: "1px solid rgba(100,255,218,0.1)",
-                  boxShadow: "4px 4px 0 rgba(100,255,218,0.1)",
-                }}
-              />
-              <div className="absolute -inset-2 border border-[#64ffda]/20 rounded-sm -z-10"></div>
-            </div>
+            <ChevronDown className="w-8 h-8 text-primary animate-pulse" />
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}
