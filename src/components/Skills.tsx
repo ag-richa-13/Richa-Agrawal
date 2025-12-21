@@ -115,10 +115,24 @@ export default function Skills() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="section-title">
-            <span className="text-muted-foreground">03.</span>{" "}
-            <span className="gradient-text">SKILLS & TOOLS</span>
-          </h2>
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <motion.div
+              animate={{
+                rotate: 360,
+              }}
+              transition={{
+                duration: 8,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="w-10 h-10 flex items-center justify-center"
+            >
+              <Cpu className="w-8 h-8 text-primary" />
+            </motion.div>
+            <h2 className="section-title mb-0">
+              <span className="gradient-text">SKILLS & TOOLS</span>
+            </h2>
+          </div>
           <p className="section-subtitle mx-auto">
             Technologies I work with to bring games and apps to life
           </p>

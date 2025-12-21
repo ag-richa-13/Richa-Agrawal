@@ -108,10 +108,25 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="section-title">
-            <span className="text-muted-foreground">04.</span>{" "}
-            <span className="gradient-text">GET IN TOUCH</span>
-          </h2>
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <motion.div
+              animate={{
+                scale: [1, 1.2, 1],
+                rotate: [0, 10, -10, 0],
+              }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="w-10 h-10 flex items-center justify-center"
+            >
+              <HiOutlinePaperAirplane className="w-8 h-8 text-primary" />
+            </motion.div>
+            <h2 className="section-title mb-0">
+              <span className="gradient-text">GET IN TOUCH</span>
+            </h2>
+          </div>
           <p className="section-subtitle mx-auto">
             Let's create something amazing together
           </p>

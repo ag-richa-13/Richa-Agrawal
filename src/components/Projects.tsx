@@ -221,10 +221,25 @@ export default function Projects() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="section-title">
-            <span className="text-muted-foreground">02.</span>{" "}
-            <span className="gradient-text">FEATURED PROJECTS</span>
-          </h2>
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <motion.div
+              animate={{
+                y: [0, -8, 0],
+                rotateZ: [0, 5, -5, 0],
+              }}
+              transition={{
+                duration: 2.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="w-10 h-10 flex items-center justify-center"
+            >
+              <Gamepad2 className="w-8 h-8 text-primary" />
+            </motion.div>
+            <h2 className="section-title mb-0">
+              <span className="gradient-text">FEATURED PROJECTS</span>
+            </h2>
+          </div>
           <p className="section-subtitle mx-auto">
             Games and applications I've crafted with passion
           </p>

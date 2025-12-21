@@ -14,7 +14,7 @@ const experiences = [
   {
     title: "Game Developer (SDE-1)",
     company: "One Verse Gaming",
-    period: "Mar 2025 – Present",
+    period: "Apr 2025 – Sept 2025",
     description: "Building immersive multiplayer games using Unity and C#",
     icon: Gamepad2,
     color: "primary",
@@ -61,10 +61,25 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="section-title">
-            <span className="text-muted-foreground">01.</span>{" "}
-            <span className="gradient-text">ABOUT ME</span>
-          </h2>
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <motion.div
+              animate={{
+                rotate: [0, 10, -10, 0],
+                scale: [1, 1.1, 1],
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="w-10 h-10 flex items-center justify-center"
+            >
+              <Briefcase className="w-8 h-8 text-primary" />
+            </motion.div>
+            <h2 className="section-title mb-0">
+              <span className="gradient-text">ABOUT ME</span>
+            </h2>
+          </div>
           <p className="section-subtitle mx-auto">
             My journey from code enthusiast to game developer
           </p>
