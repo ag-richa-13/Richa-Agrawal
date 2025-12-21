@@ -53,7 +53,7 @@ export default function Navbar() {
       <nav className="container mx-auto px-4 flex items-center justify-between">
         {/* Logo */}
         <motion.a
-          href="https://agricha13.netlify.app/"
+          href="/"
           className="flex items-center gap-2 group ml-3"
           whileHover={{ scale: 1.05 }}
           onClick={() => window.location.reload()}
