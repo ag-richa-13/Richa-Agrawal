@@ -1,111 +1,151 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Code2, Gamepad2, Database, Wrench, Cpu, Network } from "lucide-react";
+import { useRef, useState } from "react";
+import {
+  Code2,
+  Gamepad2,
+  Database,
+  Wrench,
+  Cpu,
+  Network,
+  Sparkles,
+} from "lucide-react";
 
 const skillCategories = [
   {
     title: "Game Development",
     icon: Gamepad2,
     color: "primary",
-    skills: [
-      { name: "Unity", level: 95 },
-      { name: "C#", level: 90 },
-      { name: "Game Mechanics", level: 88 },
-      { name: "UI/UX Design", level: 85 },
-    ],
+    skills: ["Unity", "C#", "Game Mechanics", "UI/UX Design"],
   },
   {
     title: "Multiplayer & Networking",
     icon: Network,
     color: "ocean",
     skills: [
-      { name: "Mirror Networking", level: 88 },
-      { name: "PUN2 / Photon", level: 90 },
-      { name: "Real-time Systems", level: 85 },
-      { name: "Addressables", level: 80 },
+      "Mirror Networking",
+      "PUN2 / Photon",
+      "Real-time Systems",
+      "Addressables",
     ],
   },
   {
     title: "Programming",
     icon: Code2,
     color: "accent",
-    skills: [
-      { name: "C++", level: 75 },
-      { name: "JavaScript", level: 85 },
-      { name: "TypeScript", level: 80 },
-      { name: "HTML/CSS", level: 90 },
-    ],
+    skills: ["C++", "JavaScript", "TypeScript", "HTML/CSS"],
   },
   {
     title: "Web Development",
     icon: Cpu,
     color: "primary",
-    skills: [
-      { name: "React.js", level: 85 },
-      { name: "Node.js", level: 82 },
-      { name: "Express.js", level: 80 },
-      { name: "REST APIs", level: 88 },
-    ],
+    skills: ["React.js", "Node.js", "Express.js", "REST APIs"],
   },
   {
     title: "Databases",
     icon: Database,
     color: "ocean",
-    skills: [
-      { name: "MySQL", level: 85 },
-      { name: "MongoDB", level: 80 },
-      { name: "PostgreSQL", level: 78 },
-      { name: "Prisma ORM", level: 75 },
-    ],
+    skills: ["MySQL", "MongoDB", "PostgreSQL", "Prisma ORM"],
   },
   {
     title: "Tools & Platforms",
     icon: Wrench,
     color: "accent",
-    skills: [
-      { name: "Git / GitHub", level: 92 },
-      { name: "VS Code", level: 95 },
-      { name: "Android Studio", level: 78 },
-      { name: "Figma", level: 70 },
-    ],
+    skills: ["Git / GitHub", "VS Code", "Android Studio", "Figma"],
   },
+];
+
+const allTechStack = [
+  "Unity",
+  "C#",
+  "React",
+  "Node.js",
+  "TypeScript",
+  "Photon",
+  "MongoDB",
+  "PostgreSQL",
+  "JavaScript",
+  "Express",
+  "Git",
+  "Figma",
 ];
 
 export default function Skills() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [activeCategory, setActiveCategory] = useState<number | null>(null);
 
-  const getColorClass = (color: string) => {
+  const getGradientClass = (color: string) => {
     switch (color) {
       case "primary":
-        return "from-primary to-primary-glow";
+        return "from-primary via-primary-glow to-primary";
       case "ocean":
-        return "from-ocean to-primary";
+        return "from-ocean via-primary to-ocean";
       case "accent":
-        return "from-accent to-accent-glow";
+        return "from-accent via-accent-glow to-accent";
       default:
-        return "from-primary to-primary-glow";
+        return "from-primary via-primary-glow to-primary";
     }
   };
 
-  const getIconColor = (color: string) => {
+  const getBorderColor = (color: string) => {
     switch (color) {
       case "primary":
-        return "text-primary";
+        return "border-primary/30 hover:border-primary";
       case "ocean":
-        return "text-ocean";
+        return "border-ocean/30 hover:border-ocean";
       case "accent":
-        return "text-accent";
+        return "border-accent/30 hover:border-accent";
       default:
-        return "text-primary";
+        return "border-primary/30 hover:border-primary";
+    }
+  };
+
+  const getGlowColor = (color: string) => {
+    switch (color) {
+      case "primary":
+        return "group-hover:shadow-[0_0_30px_hsl(var(--primary)/0.3)]";
+      case "ocean":
+        return "group-hover:shadow-[0_0_30px_hsl(var(--ocean)/0.3)]";
+      case "accent":
+        return "group-hover:shadow-[0_0_30px_hsl(var(--accent)/0.3)]";
+      default:
+        return "group-hover:shadow-[0_0_30px_hsl(var(--primary)/0.3)]";
     }
   };
 
   return (
     <section id="skills" className="section-container relative overflow-hidden">
-      {/* Background effects */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px]" />
+      {/* Animated background grid */}
+      <div className="absolute inset-0 opacity-20">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, hsl(var(--primary)/0.3) 1px, transparent 0)`,
+            backgroundSize: "40px 40px",
+          }}
+        />
+      </div>
+
+      {/* Floating orbs */}
+      <motion.div
+        animate={{
+          x: [0, 100, 0],
+          y: [0, -50, 0],
+          scale: [1, 1.2, 1],
+        }}
+        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-r from-primary/10 to-ocean/10 rounded-full blur-[80px]"
+      />
+      <motion.div
+        animate={{
+          x: [0, -80, 0],
+          y: [0, 60, 0],
+          scale: [1, 0.8, 1],
+        }}
+        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-r from-accent/10 to-primary/10 rounded-full blur-[100px]"
+      />
 
       <div className="container mx-auto relative z-10" ref={ref}>
         {/* Section header */}
@@ -113,128 +153,157 @@ export default function Skills() {
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <motion.div
-              animate={{
-                rotate: 360,
-              }}
-              transition={{
-                duration: 8,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="w-10 h-10 flex items-center justify-center"
-            >
-              <Cpu className="w-8 h-8 text-primary" />
-            </motion.div>
-            <h2 className="section-title mb-0">
-              <span className="gradient-text">SKILLS & TOOLS</span>
-            </h2>
-          </div>
-          <p className="section-subtitle mx-auto">
-            Technologies I work with to bring games and apps to life
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={isInView ? { scale: 1 } : {}}
+            transition={{ duration: 0.5, type: "spring" }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/20 mb-6"
+          >
+            <Sparkles className="w-4 h-4 text-primary" />
+            <span className="text-sm font-mono text-primary">Tech Arsenal</span>
+          </motion.div>
+
+          <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
+            <span className="gradient-text">Skills & Expertise</span>
+          </h2>
+          <p className="section-subtitle mx-auto max-w-2xl">
+            A curated collection of technologies and tools I use to build
+            exceptional digital experiences
           </p>
         </motion.div>
 
-        {/* Skills grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, categoryIndex) => (
+        {/* Bento Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {skillCategories.map((category, index) => (
             <motion.div
               key={category.title}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.2 + categoryIndex * 0.1 }}
-              className="glass rounded-2xl p-6 hover:neon-border transition-all duration-300 group"
+              initial={{ opacity: 0, y: 30, rotateX: -10 }}
+              animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              onMouseEnter={() => setActiveCategory(index)}
+              onMouseLeave={() => setActiveCategory(null)}
+              className={`group relative rounded-2xl border-2 ${getBorderColor(
+                category.color
+              )} 
+                bg-background/50 backdrop-blur-xl transition-all duration-500 overflow-hidden
+                ${getGlowColor(category.color)}`}
             >
-              {/* Category header */}
-              <div className="flex items-center gap-3 mb-6">
-                <div
-                  className={`w-12 h-12 rounded-xl bg-secondary flex items-center justify-center group-hover:animate-pulse`}
-                >
-                  <category.icon
-                    className={`w-6 h-6 ${getIconColor(category.color)}`}
-                  />
-                </div>
-                <h3 className="font-display font-bold text-foreground text-lg">
-                  {category.title}
-                </h3>
-              </div>
+              {/* Gradient overlay on hover */}
+              <div
+                className={`absolute inset-0 bg-gradient-to-br ${getGradientClass(
+                  category.color
+                )} 
+                opacity-0 group-hover:opacity-5 transition-opacity duration-500`}
+              />
 
-              {/* Skills */}
-              <div className="space-y-4">
-                {category.skills.map((skill, skillIndex) => (
+              {/* Animated border gradient */}
+              <motion.div
+                className={`absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                style={{
+                  background: `linear-gradient(90deg, transparent, hsl(var(--${category.color})/0.1), transparent)`,
+                }}
+                animate={
+                  activeCategory === index
+                    ? {
+                        backgroundPosition: ["200% 0", "-200% 0"],
+                      }
+                    : {}
+                }
+                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+              />
+
+              <div className="relative p-6">
+                {/* Header */}
+                <div className="flex items-center gap-4 mb-6">
                   <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{
-                      duration: 0.4,
-                      delay: 0.4 + categoryIndex * 0.1 + skillIndex * 0.05,
-                    }}
+                    whileHover={{ rotate: 360, scale: 1.1 }}
+                    transition={{ duration: 0.5 }}
+                    className={`w-14 h-14 rounded-xl bg-gradient-to-br ${getGradientClass(
+                      category.color
+                    )} 
+                      p-[1px] flex items-center justify-center`}
                   >
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="font-body text-sm text-foreground">
-                        {skill.name}
-                      </span>
-                      <span className="font-mono text-xs text-muted-foreground">
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={
-                          isInView ? { width: `${skill.level}%` } : { width: 0 }
-                        }
-                        transition={{
-                          duration: 1,
-                          delay: 0.5 + categoryIndex * 0.1 + skillIndex * 0.05,
-                        }}
-                        className={`h-full rounded-full bg-gradient-to-r ${getColorClass(
-                          category.color
-                        )}`}
-                      />
+                    <div className="w-full h-full rounded-xl bg-background flex items-center justify-center">
+                      <category.icon className="w-6 h-6 text-foreground" />
                     </div>
                   </motion.div>
-                ))}
+                  <h3 className="font-display font-bold text-lg text-foreground">
+                    {category.title}
+                  </h3>
+                </div>
+
+                {/* Skills as tags */}
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill, skillIndex) => (
+                    <motion.span
+                      key={skill}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                      transition={{
+                        duration: 0.3,
+                        delay: 0.3 + index * 0.1 + skillIndex * 0.05,
+                      }}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      className={`px-3 py-1.5 rounded-lg text-sm font-mono
+                        bg-secondary/50 border border-border/50
+                        hover:border-${category.color}/50 hover:bg-secondary
+                        transition-all duration-300 cursor-default`}
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </div>
+
+                {/* Decorative corner accent */}
+                <div
+                  className={`absolute top-0 right-0 w-20 h-20 
+                  bg-gradient-to-bl ${getGradientClass(
+                    category.color
+                  )} opacity-5 
+                  rounded-bl-[100px] group-hover:opacity-10 transition-opacity duration-500`}
+                />
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Tech icons showcase */}
+        {/* Floating Tech Stack */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-16 text-center"
+          className="mt-20"
         >
-          <p className="text-muted-foreground mb-6 font-mono text-sm">
-            CORE TECHNOLOGIES
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            {[
-              "Unity",
-              "C#",
-              "React",
-              "Node.js",
-              "TypeScript",
-              "Photon",
-              "MongoDB",
-              "PostgreSQL",
-            ].map((tech, i) => (
-              <motion.span
-                key={tech}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.3, delay: 0.9 + i * 0.05 }}
-                className="px-4 py-2 glass rounded-lg font-mono text-sm hover:neon-border transition-all duration-300 cursor-default"
-              >
-                {tech}
-              </motion.span>
-            ))}
+          <div className="relative overflow-hidden py-8">
+            {/* Gradient masks */}
+            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
+            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
+
+            {/* Scrolling container */}
+            <motion.div
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{
+                duration: 25,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="flex gap-6 whitespace-nowrap"
+            >
+              {[...allTechStack, ...allTechStack].map((tech, i) => (
+                <div
+                  key={`${tech}-${i}`}
+                  className="flex items-center gap-3 px-6 py-3 rounded-full glass border border-border/30
+                    hover:border-primary/50 hover:scale-105 transition-all duration-300 cursor-default"
+                >
+                  <div className="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-accent" />
+                  <span className="font-mono text-sm text-foreground">
+                    {tech}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
           </div>
         </motion.div>
       </div>
