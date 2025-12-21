@@ -2,25 +2,35 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import {
-  Code2,
-  Gamepad2,
-  Database,
-  Wrench,
-  Cpu,
-  Network,
-  Sparkles,
-} from "lucide-react";
+  FaCode,
+  FaGamepad,
+  FaDatabase,
+  FaWrench,
+  FaMicrochip,
+  FaNetworkWired,
+  FaStar,
+  FaUnity,
+  FaReact,
+  FaNodeJs,
+  FaJsSquare,
+  FaGitAlt,
+  FaFigma,
+} from "react-icons/fa";
+import { SiTypescript, SiMongodb, SiExpress, SiPhoton } from "react-icons/si";
+import { TbBrandCSharp } from "react-icons/tb";
+
+import { IconType } from "react-icons";
 
 const skillCategories = [
   {
     title: "Game Development",
-    icon: Gamepad2,
+    icon: FaGamepad,
     color: "primary",
     skills: ["Unity", "C#", "Game Mechanics", "UI/UX Design"],
   },
   {
     title: "Multiplayer & Networking",
-    icon: Network,
+    icon: FaNetworkWired,
     color: "ocean",
     skills: [
       "Mirror Networking",
@@ -31,43 +41,42 @@ const skillCategories = [
   },
   {
     title: "Programming",
-    icon: Code2,
+    icon: FaCode,
     color: "accent",
     skills: ["C++", "JavaScript", "TypeScript", "HTML/CSS"],
   },
   {
     title: "Web Development",
-    icon: Cpu,
+    icon: FaMicrochip,
     color: "primary",
     skills: ["React.js", "Node.js", "Express.js", "REST APIs"],
   },
   {
     title: "Databases",
-    icon: Database,
+    icon: FaDatabase,
     color: "ocean",
-    skills: ["MySQL", "MongoDB", "PostgreSQL", "Prisma ORM"],
+    skills: ["MySQL", "MongoDB", "Prisma ORM"],
   },
   {
     title: "Tools & Platforms",
-    icon: Wrench,
+    icon: FaWrench,
     color: "accent",
     skills: ["Git / GitHub", "VS Code", "Android Studio", "Figma"],
   },
 ];
 
-const allTechStack = [
-  "Unity",
-  "C#",
-  "React",
-  "Node.js",
-  "TypeScript",
-  "Photon",
-  "MongoDB",
-  "PostgreSQL",
-  "JavaScript",
-  "Express",
-  "Git",
-  "Figma",
+const allTechStack: { name: string; icon: IconType }[] = [
+  { name: "Unity", icon: FaUnity },
+  { name: "C#", icon: TbBrandCSharp },
+  { name: "React", icon: FaReact },
+  { name: "Node.js", icon: FaNodeJs },
+  { name: "TypeScript", icon: SiTypescript },
+  { name: "Photon", icon: SiPhoton },
+  { name: "MongoDB", icon: SiMongodb },
+  { name: "JavaScript", icon: FaJsSquare },
+  { name: "Express", icon: SiExpress },
+  { name: "Git", icon: FaGitAlt },
+  { name: "Figma", icon: FaFigma },
 ];
 
 export default function Skills() {
@@ -161,7 +170,7 @@ export default function Skills() {
             transition={{ duration: 0.5, type: "spring" }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/20 mb-6"
           >
-            <Sparkles className="w-4 h-4 text-primary" />
+            <FaStar className="w-4 h-4 text-primary" />
             <span className="text-sm font-mono text-primary">Tech Arsenal</span>
           </motion.div>
 
@@ -291,18 +300,20 @@ export default function Skills() {
               }}
               className="flex gap-6 whitespace-nowrap"
             >
-              {[...allTechStack, ...allTechStack].map((tech, i) => (
-                <div
-                  key={`${tech}-${i}`}
-                  className="flex items-center gap-3 px-6 py-3 rounded-full glass border border-border/30
+              {[...allTechStack, ...allTechStack].map(
+                ({ name, icon: Icon }, i) => (
+                  <div
+                    key={`${name}-${i}`}
+                    className="flex items-center gap-3 px-6 py-3 rounded-full glass border border-border/30
                     hover:border-primary/50 hover:scale-105 transition-all duration-300 cursor-default"
-                >
-                  <div className="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-accent" />
-                  <span className="font-mono text-sm text-foreground">
-                    {tech}
-                  </span>
-                </div>
-              ))}
+                  >
+                    <Icon className="w-4 h-4 text-primary" />
+                    <span className="font-mono text-sm text-foreground">
+                      {name}
+                    </span>
+                  </div>
+                )
+              )}
             </motion.div>
           </div>
         </motion.div>

@@ -2,7 +2,13 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Button } from "./ui/button";
-import { ExternalLink, Github, Play, Gamepad2, Globe } from "lucide-react";
+import {
+  FaExternalLinkAlt,
+  FaGithub,
+  FaPlay,
+  FaGamepad,
+  FaGlobe,
+} from "react-icons/fa";
 
 // Import generated images
 import arenaShooterImg from "@/assets/arena-shooter.jpg";
@@ -234,7 +240,7 @@ export default function Projects() {
               }}
               className="w-10 h-10 flex items-center justify-center"
             >
-              <Gamepad2 className="w-8 h-8 text-primary" />
+              <FaGamepad className="w-8 h-8 text-primary" />
             </motion.div>
             <h2 className="section-title mb-0">
               <span className="gradient-text">FEATURED PROJECTS</span>
@@ -260,8 +266,8 @@ export default function Projects() {
               onClick={() => setFilter(option)}
               className="min-w-24"
             >
-              {option === "Game" && <Gamepad2 className="w-4 h-4 mr-2" />}
-              {option === "Web" && <Globe className="w-4 h-4 mr-2" />}
+              {option === "Game" && <FaGamepad className="w-4 h-4 mr-2" />}
+              {option === "Web" && <FaGlobe className="w-4 h-4 mr-2" />}
               {option}
             </Button>
           ))}
@@ -314,7 +320,7 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Play className="w-5 h-5" />
+                          <FaPlay className="w-5 h-5" />
                         </a>
                       </Button>
                     )}
@@ -330,7 +336,7 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Github className="w-5 h-5" />
+                          <FaGithub className="w-5 h-5" />
                         </a>
                       </Button>
                     )}
@@ -372,7 +378,7 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Play className="w-4 h-4 mr-2" />
+                          <FaPlay className="w-4 h-4 mr-2" />
                           Demo
                         </a>
                       </Button>
@@ -389,7 +395,7 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Github className="w-4 h-4 mr-2" />
+                          <FaGithub className="w-4 h-4 mr-2" />
                           Code
                         </a>
                       </Button>

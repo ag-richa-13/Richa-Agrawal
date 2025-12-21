@@ -1,47 +1,46 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import {
-  Briefcase,
-  GraduationCap,
-  Award,
-  Code2,
-  Gamepad2,
-  Server,
-} from "lucide-react";
+import { LuBriefcaseBusiness } from "react-icons/lu";
+
+import { FaAward, FaGamepad } from "react-icons/fa";
+
+import { FaGraduationCap, FaServer, FaCode } from "react-icons/fa6";
 
 const experiences = [
   {
-    title: "Game Developer (SDE-1)",
+    title: "Unity Developer (SDE-1)",
     company: "One Verse Gaming",
     period: "Apr 2025 – Sept 2025",
-    description: "Building immersive multiplayer games using Unity and C#",
-    icon: Gamepad2,
+    description:
+      "Developing scalable multiplayer game systems with Unity and C#, focusing on performance, real-time sync, and clean architecture.",
+    icon: FaGamepad,
     color: "primary",
   },
   {
-    title: "Game Developer",
+    title: "Unity Developer (SDE-1)",
     company: "MyTeam11",
     period: "Nov 2023 – Mar 2025",
     description:
-      "Developed high-performance mobile games, received 'Quality Enforcer' recognition",
-    icon: Code2,
+      "Built and optimized high-performance mobile games, improved gameplay stability, and earned the 'Quality Enforcer' award for excellence.",
+    icon: FaCode,
     color: "ocean",
   },
   {
     title: "Web Development Intern",
     company: "Labdox",
     period: "2023",
-    description: "Full-stack development, earned 'Intern of the Month' award",
-    icon: Server,
+    description:
+      "Worked on full-stack web applications, backend APIs, and deployment workflows. Recognized as 'Intern of the Month'.",
+    icon: FaServer,
     color: "accent",
   },
 ];
 
 const achievements = [
-  { icon: Award, title: "Quality Enforcer", subtitle: "MyTeam11" },
-  { icon: Award, title: "Intern of the Month", subtitle: "Labdox" },
-  { icon: GraduationCap, title: "B.Tech IT", subtitle: "EC Ajmer, 2023" },
+  { icon: FaAward, title: "Quality Enforcer", subtitle: "MyTeam11" },
+  { icon: FaAward, title: "Intern of the Month", subtitle: "Labdox" },
+  { icon: FaGraduationCap, title: "B.Tech IT", subtitle: "EC Ajmer, 2023" },
 ];
 
 export default function About() {
@@ -63,10 +62,7 @@ export default function About() {
         >
           <div className="flex items-center justify-center gap-4 mb-4">
             <motion.div
-              animate={{
-                rotate: [0, 10, -10, 0],
-                scale: [1, 1.1, 1],
-              }}
+              animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.1, 1] }}
               transition={{
                 duration: 2,
                 repeat: Infinity,
@@ -74,14 +70,14 @@ export default function About() {
               }}
               className="w-10 h-10 flex items-center justify-center"
             >
-              <Briefcase className="w-8 h-8 text-primary" />
+              <LuBriefcaseBusiness className="w-8 h-8 text-primary" />
             </motion.div>
             <h2 className="section-title mb-0">
               <span className="gradient-text">ABOUT ME</span>
             </h2>
           </div>
           <p className="section-subtitle mx-auto">
-            My journey from code enthusiast to game developer
+            Turning ideas into engaging, high-performance game experiences
           </p>
         </motion.div>
 
@@ -95,27 +91,31 @@ export default function About() {
           >
             <div className="glass neon-border rounded-2xl p-8">
               <h3 className="text-2xl font-display font-bold mb-4 text-foreground">
-                The Game Dev Story
+                My Journey as a Game Developer
               </h3>
+
               <div className="space-y-4 text-muted-foreground font-body text-lg leading-relaxed">
                 <p>
-                  I'm{" "}
+                  I’m{" "}
                   <span className="text-primary font-semibold">
                     Richa Agrawal
                   </span>
-                  , a passionate Game Developer currently crafting multiplayer
-                  experiences at One Verse Gaming.
+                  , a Game Developer focused on building immersive and reliable
+                  multiplayer gaming experiences.
                 </p>
+
                 <p>
-                  With expertise in <span className="text-ocean">Unity</span>{" "}
-                  and
-                  <span className="text-accent"> C#</span>, I specialize in
-                  building high-performance games with seamless multiplayer
-                  integration using Mirror Networking, PUN2, and Photon.
+                  I specialize in{" "}
+                  <span className="text-ocean font-semibold">Unity</span> and{" "}
+                  <span className="text-accent font-semibold">C#</span>, with
+                  hands-on experience in real-time multiplayer technologies
+                  including Mirror Networking, Photon PUN2, and Photon Fusion.
                 </p>
+
                 <p>
-                  My journey spans from creating real-time competitive games to
-                  architecting scalable backend systems for web applications.
+                  From fast-paced competitive games to scalable backend systems,
+                  I enjoy solving complex technical challenges while delivering
+                  smooth, engaging gameplay for players.
                 </p>
               </div>
             </div>
@@ -150,7 +150,7 @@ export default function About() {
             className="space-y-6"
           >
             <h3 className="text-xl font-display font-bold text-foreground flex items-center gap-2">
-              <Briefcase className="w-5 h-5 text-primary" />
+              <LuBriefcaseBusiness className="w-5 h-5 text-primary" />
               Experience
             </h3>
 

@@ -8,7 +8,7 @@ import { FaMedium, FaWhatsapp, FaXTwitter, FaGamepad } from "react-icons/fa6";
 import { SiGmail } from "react-icons/si";
 import { HiOutlinePaperAirplane } from "react-icons/hi2";
 import { useToast } from "@/hooks/use-toast";
-import { FileText } from "lucide-react";
+import { FaFileAlt } from "react-icons/fa";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xykgwyoq";
 
@@ -282,7 +282,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <FileText className="w-5 h-5 mr-2" />
+                <FaFileAlt className="w-5 h-5 mr-2" />
                 Download Resume
               </a>
             </Button>

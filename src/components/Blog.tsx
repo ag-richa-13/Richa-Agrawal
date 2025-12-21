@@ -2,12 +2,12 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "./ui/button";
 import {
-  ExternalLink,
-  BookOpen,
-  Calendar,
-  Clock,
-  ArrowRight,
-} from "lucide-react";
+  FaExternalLinkAlt,
+  FaBookOpen,
+  FaCalendarAlt,
+  FaRegClock,
+  FaArrowRight,
+} from "react-icons/fa";
 
 const blogPosts = [
   {
@@ -17,7 +17,7 @@ const blogPosts = [
     date: "2024",
     readTime: "8 min read",
     tags: ["Unity", "Android", "C#", "Mobile"],
-    url: "https://medium.com/@agricha-13",
+    url: "https://agricha-13.medium.com/streamlined-in-app-updates-unity-custom-android-library-71fbd08cc56e",
     featured: true,
   },
   {
@@ -27,7 +27,7 @@ const blogPosts = [
     date: "2024",
     readTime: "12 min read",
     tags: ["Unity", "PUN2", "Multiplayer", "Networking"],
-    url: "https://medium.com/@agricha-13",
+    url: "https://agricha-13.medium.com/bringing-tic-tac-toe-online-build-a-multiplayer-game-with-pun2-fd97a39b3bce",
     featured: true,
   },
   {
@@ -37,7 +37,7 @@ const blogPosts = [
     date: "2024",
     readTime: "10 min read",
     tags: ["Unity", "Android", "Native Plugin", "C#"],
-    url: "https://medium.com/@agricha-13",
+    url: "https://agricha-13.medium.com/unity-x-android-image-picker-gallery-camera-crop-8c5c141e4bae",
     featured: true,
   },
 ];
@@ -73,7 +73,7 @@ export default function Blog() {
               }}
               className="w-10 h-10 flex items-center justify-center"
             >
-              <BookOpen className="w-8 h-8 text-primary" />
+              <FaBookOpen className="w-8 h-8 text-primary" />
             </motion.div>
             <h2 className="section-title mb-0">
               <span className="gradient-text">BLOG & ARTICLES</span>
@@ -109,11 +109,11 @@ export default function Blog() {
                     {/* Meta info */}
                     <div className="flex items-center gap-4 mb-4 text-xs font-mono text-muted-foreground">
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
+                        <FaCalendarAlt className="w-3 h-3" />
                         {post.date}
                       </span>
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
+                        <FaRegClock className="w-3 h-3" />
                         {post.readTime}
                       </span>
                     </div>
@@ -147,7 +147,7 @@ export default function Blog() {
                         animate={{ x: [0, 4, 0] }}
                         transition={{ duration: 1.5, repeat: Infinity }}
                       >
-                        <ArrowRight className="w-4 h-4" />
+                        <FaArrowRight className="w-4 h-4" />
                       </motion.div>
                     </div>
                   </div>
@@ -170,7 +170,7 @@ export default function Blog() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <ExternalLink className="w-4 h-4 mr-2" />
+              <FaExternalLinkAlt className="w-4 h-4 mr-2" />
               View All Articles on Medium
             </a>
           </Button>
