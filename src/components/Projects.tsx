@@ -17,8 +17,28 @@ import powerLudoImg from "@/assets/power-ludo.jpg";
 import crashAstralImg from "@/assets/crash-astral.jpg";
 import ticTacToeImg from "@/assets/tic-tac-toe.jpg";
 import taskPilotImg from "@/assets/taskpilot.jpg";
+import checkmate64Logo from "@/assets/Checkmate-64.png";
 
 const projects = [
+  {
+    title: "Checkmate 64",
+    type: "Game",
+    description:
+      "A full-featured chess game built in Unity with complete rule enforcement including check, checkmate, stalemate, castling, en passant, pawn promotion, timers, draw/resign flow, and polished UI/UX. Currently under active development.",
+    tech: [
+      "Unity",
+      "C#",
+      "Chess Engine Logic",
+      "UI/UX",
+      "Game Architecture",
+      "Android",
+    ],
+    image: checkmate64Logo,
+    demo: null,
+    github: "https://github.com/ag-richa-13/Checkmate-64",
+    featured: true,
+    status: "WIP",
+  },
   {
     title: "Tic Tac Toe",
     type: "Game",
@@ -305,6 +325,12 @@ export default function Projects() {
                   >
                     {project.type === "Game" ? "🎮" : "🌐"} {project.type}
                   </div>
+
+                  {project.status === "WIP" && (
+                    <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-mono font-bold bg-yellow-500/90 text-black">
+                      🚧 In Progress
+                    </div>
+                  )}
 
                   {/* Hover overlay */}
                   <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
