@@ -85,7 +85,7 @@ export default function Hero() {
             </Button>
             <Button variant="heroOutline" size="xl" asChild>
               <a
-                href="https://drive.google.com/file/d/1omCa7si6khTuZA0sChV499NZsgDyZ2N_/view?usp=sharing"
+                href="https://drive.google.com/file/d/1sQvhriVFpSouz-U8qFqHQz2bym7hea_o/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
               >
