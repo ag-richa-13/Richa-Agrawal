@@ -128,13 +128,16 @@ export default function About() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.4, delay: 0.4 + index * 0.1 }}
-                  className="glass rounded-xl p-4 text-center hover:neon-border transition-all duration-300"
+                  className="glass rounded-xl p-3 sm:p-4 text-center hover:neon-border transition-all duration-300 
+             overflow-hidden min-w-0"
                 >
-                  <achievement.icon className="w-8 h-8 text-accent mx-auto mb-2" />
-                  <p className="font-display text-sm font-bold text-foreground">
+                  <achievement.icon className="w-6 h-6 sm:w-8 sm:h-8 text-accent mx-auto mb-1 sm:mb-2" />
+
+                  <p className="font-display font-bold text-[10px] sm:text-sm text-foreground leading-tight break-words">
                     {achievement.title}
                   </p>
-                  <p className="text-xs text-muted-foreground">
+
+                  <p className="text-[9px] sm:text-xs text-muted-foreground leading-tight break-words">
                     {achievement.subtitle}
                   </p>
                 </motion.div>
