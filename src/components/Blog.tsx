@@ -162,13 +162,14 @@ export default function Blog() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-center mt-12"
+          className="mt-12 flex justify-center"
         >
-          <Button variant="neon" size="lg" asChild>
+          <Button variant="neon" size="lg" asChild className="w-full sm:w-auto">
             <a
               href="https://medium.com/@agricha-13"
               target="_blank"
               rel="noopener noreferrer"
+              className="flex items-center justify-center"
             >
               <FaExternalLinkAlt className="w-4 h-4 mr-2" />
               View All Articles on Medium

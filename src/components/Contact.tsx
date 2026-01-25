@@ -108,7 +108,7 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <div className="flex items-center justify-center gap-4 mb-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mb-4 text-center sm:text-left">
             <motion.div
               animate={{
                 scale: [1, 1.2, 1],
@@ -121,12 +121,14 @@ export default function Contact() {
               }}
               className="w-10 h-10 flex items-center justify-center"
             >
-              <HiOutlinePaperAirplane className="w-8 h-8 text-primary" />
+              <HiOutlinePaperAirplane className="w-7 h-7 sm:w-8 sm:h-8 text-primary" />
             </motion.div>
-            <h2 className="section-title mb-0">
+
+            <h2 className="section-title mb-0 leading-tight">
               <span className="gradient-text">GET IN TOUCH</span>
             </h2>
           </div>
+
           <p className="section-subtitle mx-auto">
             Let's create something amazing together
           </p>
@@ -144,7 +146,7 @@ export default function Contact() {
               onSubmit={handleSubmit}
               className="glass rounded-2xl p-8 neon-border h-full flex flex-col"
             >
-              <h3 className="font-display text-2xl font-bold mb-6 text-foreground">
+              <h3 className="font-display text-2xl font-bold mb-6 text-foreground text-center sm:text-left">
                 Send a Message
               </h3>
 
