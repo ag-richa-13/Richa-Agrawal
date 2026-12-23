@@ -18,8 +18,27 @@ import crashAstralImg from "@/assets/crash-astral.jpg";
 import ticTacToeImg from "@/assets/tic-tac-toe.jpg";
 import taskPilotImg from "@/assets/taskpilot.jpg";
 import checkmate64Logo from "@/assets/Checkmate-64.png";
+import VRLogo from "@/assets/vr.png";
 
 const projects = [
+  {
+    title: "VR Balloon Pop",
+    type: "Game",
+    description:
+      "An interactive 3D VR-inspired balloon-popping game featuring aim-based shooting, dynamic balloon spawning, randomized colors, score-based mechanics, and timed gameplay. Supports keyboard and mouse controls for desktop interaction.",
+    tech: [
+      "Unity",
+      "C#",
+      "3D Game Development",
+      "VR",
+      "Raycasting",
+      "Game Architecture",
+    ],
+    image: VRLogo,
+    demo: null,
+    github: "https://github.com/ag-richa-13/VRBalloonPop",
+    featured: true,
+  },
   {
     title: "Checkmate 64",
     type: "Game",
